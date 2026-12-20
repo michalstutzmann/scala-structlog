@@ -15,6 +15,8 @@ lazy val root = (project in file("."))
     organization := "com.github.mwegrz",
     scalaVersion := Scala2Version,
     crossScalaVersions := Seq(Scala2Version, Scala3Version),
+    // Parallel suites can receive a temporary SLF4J logger while Logback initializes.
+    Test / parallelExecution := false,
     scalacOptions ++= Seq("-deprecation"),
     libraryDependencies ++= {
       val isScala3 = scalaBinaryVersion.value == "3"
