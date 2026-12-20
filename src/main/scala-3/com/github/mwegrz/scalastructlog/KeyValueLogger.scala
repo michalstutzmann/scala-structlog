@@ -18,18 +18,22 @@ object KeyValueLogger {
   type Value = Any
   type KeyValuePair = (String, Any)
 
-  final class KeyValuePairs private[KeyValueLogger] (val elems: Tuple) {
+  trait KeyValuePairs {
+    val elems: Product
+
     // As on Scala 2, the first value wins for duplicate keys.
     def toMap: Map[Key, Value] = elems.productIterator.map(_.asInstanceOf[KeyValuePair]).toList.reverse.toMap
   }
 
+  private final class TupleKeyValuePairs(val elems: Tuple) extends KeyValuePairs
+
   implicit def keyValuePairToKeyValuePairs(pair: KeyValuePair): KeyValuePairs =
-    new KeyValuePairs(Tuple1(pair))
+    new TupleKeyValuePairs(Tuple1(pair))
 
   implicit def tupleToKeyValuePairs[T <: NonEmptyTuple](pairs: T)(using
       Tuple.Union[T] <:< KeyValuePair
   ): KeyValuePairs =
-    new KeyValuePairs(pairs)
+    new TupleKeyValuePairs(pairs)
 }
 
 class KeyValueLogger private (override val underlying: KeyValueAdapter) extends Logger(underlying) {
