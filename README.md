@@ -83,20 +83,9 @@ logback.appenders.console {
 }
 ```
 
-## Development
+## Contributing
 
-Requires JDK and sbt 2.
-
-```sh
-sbt scalafmtCheckAll test
-```
-
-## Releasing
-
-GitHub Actions (`.github/workflows/publish.yml`) runs `./publish` on every push. Versions are derived from Git tags
-via [git-semver-release](https://github.com/michalstutzmann/setup-git-semver-release). A release tag (`vX.Y.Z`)
-publishes signed artifacts to Maven Central and creates a GitHub release. Any other push runs the format check and
-the tests.
+See the [contribution guide](CONTRIBUTING.md) for development and release instructions.
 
 ## License
 
