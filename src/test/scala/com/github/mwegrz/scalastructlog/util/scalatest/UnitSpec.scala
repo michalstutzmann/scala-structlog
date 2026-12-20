@@ -1,5 +1,6 @@
 package com.github.mwegrz.scalastructlog.util.scalatest
 
-import org.scalatest.{ FunSpec, GivenWhenThen }
+import org.scalatest.GivenWhenThen
+import org.scalatest.funspec.AnyFunSpec
 
-class UnitSpec extends FunSpec with GivenWhenThen
+class UnitSpec extends AnyFunSpec with GivenWhenThen

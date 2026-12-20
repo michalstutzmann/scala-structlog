@@ -21,7 +21,7 @@ create_github_release() {
 publish() {
     local -r version="$1"
 
-    sbt "set version := \"$version\"; scalafmtCheckAll; testFull; publishSigned; sonaRelease" || return 1
+    sbt "set version := \"$version\"; +scalafmtCheckAll; +testFull; +publishSigned; sonaRelease" || return 1
 }
 
 main() {
@@ -43,7 +43,7 @@ main() {
         publish "$version" || return 5
         create_github_release "$version" "$release_tag" || return 6
     else
-        sbt "scalafmtCheckAll; testFull" || return 7
+        sbt "+scalafmtCheckAll; +testFull" || return 7
     fi
 }
 

@@ -6,7 +6,7 @@ class LoggerSpec extends UnitSpec {
   describe("A log entry") {
     it("should be properly printed") {
       Given("a logger and a message")
-      val logger = Logger()
+      val logger = Logger[LoggerSpec]()
       val message = "Test"
       When("logging")
       logger.warning(message)

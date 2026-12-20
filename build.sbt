@@ -1,29 +1,33 @@
-val ScalaVersion = "2.13.18"
+val Scala2Version = "2.13.18"
+val Scala3Version = "3.3.7"
 val Slf4jVersion = "1.7.36"
 val LogbackVersion = "1.2.13"
-val AkkaVersion = "2.6.21"
-val Json4sVersion = "3.6.7"
+val Json4sScala2Version = "3.6.7"
+val Json4sScala3Version = "4.0.7"
 val ConfigVersion = "1.4.9"
 val LogbackHoconVersion = "0.2.0"
-val ScalaTestVersion = "3.0.8"
+val ScalaTestVersion = "3.2.19"
 
 lazy val root = (project in file("."))
   .enablePlugins(ScalafmtPlugin)
   .settings(
     name := "scala-structlog",
     organization := "com.github.mwegrz",
-    scalaVersion := ScalaVersion,
+    scalaVersion := Scala2Version,
+    crossScalaVersions := Seq(Scala2Version, Scala3Version),
     scalacOptions ++= Seq("-deprecation"),
-    libraryDependencies ++= Seq(
-      "org.scala-lang" % "scala-reflect" % scalaVersion.value, // Using `scalaVersion` directly so it cross-compiles correctly
-      "org.slf4j" % "slf4j-api" % Slf4jVersion % Optional,
-      "ch.qos.logback" % "logback-classic" % LogbackVersion % Optional,
-      "com.typesafe.akka" %% "akka-actor" % AkkaVersion % Optional,
-      "org.json4s" %% "json4s-native" % Json4sVersion % Optional,
-      "com.typesafe" % "config" % ConfigVersion % Test,
-      "com.github.mwegrz" % "logback-hocon" % LogbackHoconVersion % Test,
-      "org.scalatest" %% "scalatest" % ScalaTestVersion % Test
-    ),
+    libraryDependencies ++= {
+      val isScala3 = scalaBinaryVersion.value == "3"
+      val json4sVersion = if (isScala3) Json4sScala3Version else Json4sScala2Version
+      Seq(
+        "org.slf4j" % "slf4j-api" % Slf4jVersion % Optional,
+        "ch.qos.logback" % "logback-classic" % LogbackVersion % Optional,
+        "org.json4s" %% "json4s-native" % json4sVersion % Optional,
+        "com.typesafe" % "config" % ConfigVersion % Test,
+        "com.github.mwegrz" % "logback-hocon" % LogbackHoconVersion % Test,
+        "org.scalatest" %% "scalatest-funspec" % ScalaTestVersion % Test
+      ) ++ Option.when(!isScala3)("org.scala-lang" % "scala-reflect" % scalaVersion.value)
+    },
     // Publish settings
     publishTo := {
       if (isSnapshot.value) Some("central-snapshots" at "https://central.sonatype.com/repository/maven-snapshots/")

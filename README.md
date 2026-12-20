@@ -1,7 +1,7 @@
 # scala-structlog
 
-Structured logging for Scala 2.13. Attach key-value or JSON context to log entries and render them with
-Logback layouts. The library is built on SLF4J and also has an Akka adapter.
+Structured logging for Scala 2.13 and Scala 3. Attach key-value or JSON context to log entries and render them with
+Logback layouts. The library is built on SLF4J.
 
 ## Installation
 
@@ -9,15 +9,26 @@ Logback layouts. The library is built on SLF4J and also has an Akka adapter.
 libraryDependencies += "com.github.mwegrz" %% "scala-structlog" % "<version>"
 ```
 
-Backend dependencies are marked `Optional`, so you add the ones you use:
+sbt selects `scala-structlog_2.13` or `scala-structlog_3` based on your project's Scala version.
+Backend dependencies are optional. Add only the ones you use.
+
+For either Scala version, the SLF4J and Logback dependencies are the same.
 
 ```scala
 libraryDependencies ++= Seq(
   "org.slf4j" % "slf4j-api" % "1.7.36",
-  "ch.qos.logback" % "logback-classic" % "1.2.13", // for KeyValueLayout / JsonLayout
-  "org.json4s" %% "json4s-native" % "3.6.7",       // for JsonLogger / JsonLayout
-  "com.typesafe.akka" %% "akka-actor" % "2.6.21"   // for the Akka adapter
+  "ch.qos.logback" % "logback-classic" % "1.2.13"
 )
+```
+
+For JSON logging, add the json4s dependency for your Scala version.
+
+```scala
+// Scala 2.13
+libraryDependencies += "org.json4s" %% "json4s-native" % "3.6.7"
+
+// Scala 3
+libraryDependencies += "org.json4s" %% "json4s-native" % "4.0.7"
 ```
 
 ## Usage
@@ -60,10 +71,6 @@ The methods that take a `cause` return that throwable, so you can write `throw l
 
 Every logger has `debug`, `info`, `warning` and `error`. Each one comes in overloads with and without a `cause`
 and with and without leading `tags`.
-
-### Akka
-
-To get a key-value logger backed by Akka's logging, mix `akka.ActorKeyValueLogging` into an actor.
 
 ## Logback layouts
 

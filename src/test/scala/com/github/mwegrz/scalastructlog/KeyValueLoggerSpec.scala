@@ -6,7 +6,7 @@ class KeyValueLoggerSpec extends UnitSpec {
   describe("A log entry") {
     it("should be properly printed") {
       Given("a logger, a message and context")
-      val logger = KeyValueLogger()
+      val logger = KeyValueLogger[KeyValueLoggerSpec]()
       val message = "Test"
       val context = ("a" -> "a", "b" -> "b")
       When("logging")
