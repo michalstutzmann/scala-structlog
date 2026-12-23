@@ -7,6 +7,7 @@ import com.github.mwegrz.scalastructlog.slf4j.{ JsonObjectMarker, KeyValueMapMar
 import com.github.mwegrz.scalastructlog.util.scalatest.UnitSpec
 import org.json4s.{ JObject, JString }
 import org.slf4j.LoggerFactory
+import scala.jdk.CollectionConverters._
 
 class LoggerBehaviorSpec extends UnitSpec {
   private def capture(level: Level)(log: => Unit): List[ILoggingEvent] = {
@@ -18,7 +19,6 @@ class LoggerBehaviorSpec extends UnitSpec {
     backend.setLevel(level)
     try {
       log
-      import scala.jdk.CollectionConverters._
       events.list.asScala.toList
     } finally {
       backend.setLevel(previous)
@@ -57,9 +57,9 @@ class LoggerBehaviorSpec extends UnitSpec {
     }
     assert(events.map(_.getLevel) == List(Level.DEBUG, Level.INFO, Level.WARN, Level.ERROR))
     assert(events.map(_.getMessage) == List("started", "received", "retry", "failed"))
-    assert(events(1).getMarker == KeyValueMapMarker(Map("count" -> 1)))
-    assert(events(2).getMarker == KeyValueMapMarker(Map("count" -> 2, "path" -> "/")))
-    assert(events(3).getMarker == JsonObjectMarker(json))
+    assert(events(1).getMarkerList.asScala.toList == List(KeyValueMapMarker(Map("count" -> 1))))
+    assert(events(2).getMarkerList.asScala.toList == List(KeyValueMapMarker(Map("count" -> 2, "path" -> "/"))))
+    assert(events(3).getMarkerList.asScala.toList == List(JsonObjectMarker(json)))
     assert(events(3).getThrowableProxy.getMessage == cause.getMessage)
   }
 }

@@ -9,7 +9,7 @@ import org.json4s.JObject
 import org.json4s.JsonAST.JField
 import org.json4s.JsonDSL._
 import org.json4s.native.JsonMethods._
-import scala.collection.JavaConverters._
+import scala.jdk.CollectionConverters._
 
 class JsonLayout extends LayoutBase[ILoggingEvent] {
   import JsonLayout._
@@ -22,10 +22,9 @@ class JsonLayout extends LayoutBase[ILoggingEvent] {
     val stacktrace = throwableConverter.convert(event)
     val baseJson = ("time" -> time) ~ ("level" -> level) ~ ("logger" -> logger) ~ ("message" -> message)
     val mdcJson = JObject(event.getMDCPropertyMap.asScala.map(a => JField(a._1, a._2)).toList)
-    val markerJson = event.getMarker match {
-      case m: JsonObjectMarker => m.value
-      case _                   => JObject()
-    }
+    val markerJson = Option(event.getMarkerList)
+      .flatMap(_.asScala.collectFirst { case m: JsonObjectMarker => m.value })
+      .getOrElse(JObject())
     compact(render(baseJson.obj ++ mdcJson.obj ++ markerJson.obj)) + "\n" + (if (stacktrace.nonEmpty) stacktrace
                                                                              else "")
   }

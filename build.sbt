@@ -1,11 +1,11 @@
 val Scala2Version = "2.13.18"
 val Scala3Version = "3.3.7"
-val Slf4jVersion = "1.7.36"
-val LogbackVersion = "1.2.13"
+val Slf4jVersion = "2.0.20"
+val LogbackVersion = "1.6.10"
 val Json4sScala2Version = "3.6.7"
 val Json4sScala3Version = "4.0.7"
 val ConfigVersion = "1.4.9"
-val LogbackHoconVersion = "0.2.0"
+val LogbackHoconVersion = "0.3.0"
 val ScalaTestVersion = "3.2.19"
 
 lazy val root = (project in file("."))

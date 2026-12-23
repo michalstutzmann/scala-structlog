@@ -6,8 +6,8 @@ import ch.qos.logback.classic.spi.ILoggingEvent
 import ch.qos.logback.core.LayoutBase
 import com.github.mwegrz.scalastructlog.KeyValueLogger.{ Key, Value }
 import com.github.mwegrz.scalastructlog.slf4j.KeyValueMapMarker
-import scala.collection.JavaConverters._
 import scala.collection.immutable.ListMap
+import scala.jdk.CollectionConverters._
 
 class KeyValueLayout extends LayoutBase[ILoggingEvent] {
   import KeyValueLayout._
@@ -20,10 +20,9 @@ class KeyValueLayout extends LayoutBase[ILoggingEvent] {
     val stacktrace = throwableConverter.convert(event)
     val baseMap = ListMap("time" -> time, "level" -> level, "logger" -> logger, "message" -> message)
     val mdcMap = event.getMDCPropertyMap.asScala
-    val markerMap = event.getMarker match {
-      case m: KeyValueMapMarker => m.value
-      case _                    => ListMap.empty[Key, Value]
-    }
+    val markerMap = Option(event.getMarkerList)
+      .flatMap(_.asScala.collectFirst { case m: KeyValueMapMarker => m.value })
+      .getOrElse(ListMap.empty[Key, Value])
     (baseMap ++ mdcMap ++ markerMap).toList
       .map { case (key, value) =>
         s"${(if (key.contains(" ")) "\"" + key.replace("\"", "\\\"") + "\"" else key).replace("\n", "\\n")}=" +

@@ -16,8 +16,8 @@ For either Scala version, the SLF4J and Logback dependencies are the same.
 
 ```scala
 libraryDependencies ++= Seq(
-  "org.slf4j" % "slf4j-api" % "1.7.36",
-  "ch.qos.logback" % "logback-classic" % "1.2.13"
+  "org.slf4j" % "slf4j-api" % "2.0.20",
+  "ch.qos.logback" % "logback-classic" % "1.6.10"
 )
 ```
 
